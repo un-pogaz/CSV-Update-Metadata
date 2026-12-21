@@ -221,7 +221,8 @@ def get_all_fields() -> Set[str]:
     db = current_db()
     fm = db.field_metadata
     rslt = set(FIELDS)
-    rslt.difference_update(('all', 'ondevice', 'formats', 'cover'))
+    rslt.difference_update(('all', 'ondevice', 'formats', 'cover', 'title_sort'))
+    rslt.add('sort')  # title sort is 'title_sort' in the catalog fields, 'sort' in the database
     for field in fm.custom_field_keys():
         rslt.add(field)
         if fm[field]['datatype'] == 'series':
@@ -833,8 +834,10 @@ def build_update_map(data: List[UpdateDataRow], options: OptionsUpdate) -> Dict[
     update_map = defaultdict(dict)
     
     def update(book_id, field, value):
+        if field == 'isbn':  # the database keeps the ISBN with the identifiers
+            field, value = 'identifiers', {'isbn': value}
         if field in identifiers_field:
-            src = db.field_for(field, book_id)
+            src = update_map[field].get(book_id) or db.field_for(field, book_id)
             src.update(value)
             value = src
         
