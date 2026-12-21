@@ -332,7 +332,7 @@ def split_series_with_index(x):
     return m.group(1), adapt_series_index(m.group(2))
 
 
-def series_with_index(x):
+def adapt_series_with_index(x):
     x = split_series_with_index(x)
     if not x:
         return None
@@ -389,7 +389,7 @@ def get_adapter(name: str, field_metadata: Dict, *, series_with_index=False) -> 
         metadata = field_metadata[name]
         metadata_alt = field_metadata.get(name[:-len('_index')], {})
         if metadata['datatype'] == 'series' and series_with_index:
-            adapter = series_with_index
+            adapter = adapt_series_with_index
         elif metadata_alt.get('datatype') == 'series':
             adapter = adapt_series_index
         elif metadata['datatype'] == 'enumeration':
