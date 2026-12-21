@@ -879,7 +879,7 @@ def update_library_data(update_map: Dict[str, Dict[str, DataCell]], options: Opt
         for field, value_map in update_map.items():
             if field not in series_field:
                 continue
-            index = f'{series}_index'
+            index = f'{field}_index'
             for k,v in filter(lambda x: x[1] and '[' in x[1], value_map.items()):
                 i = uim[index].get(k)
                 if i is None:
