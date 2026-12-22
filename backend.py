@@ -221,8 +221,7 @@ def get_all_fields() -> Set[str]:
     db = current_db()
     fm = db.field_metadata
     rslt = set(FIELDS)
-    rslt.difference_update(('all', 'ondevice', 'formats', 'cover', 'title_sort'))
-    rslt.add('sort')  # title sort is 'title_sort' in the catalog fields, 'sort' in the database
+    rslt.difference_update(('all', 'ondevice', 'formats', 'cover'))
     for field in fm.custom_field_keys():
         rslt.add(field)
         if fm[field]['datatype'] == 'series':
@@ -897,6 +896,9 @@ def update_library_data(update_map: Dict[str, Dict[str, DataCell]], options: Opt
     updated_ids = set()
     with db.write_lock, db.backend.conn:
         for field, value_map in update_map.items():
+            # 'title_sort' is a common alt name for the field, but updating the database accept only 'sort'
+            if field == 'title_sort':
+                field = 'sort'
             updated_ids.update(
                 db.set_field(field, value_map, allow_case_change=allow_case_change, do_path_update=True)
             )
