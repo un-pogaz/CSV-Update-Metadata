@@ -240,7 +240,7 @@ class CSVMetadataAction(InterfaceAction):
         
         create_menu_action_unique(self, m, _('&Update Metadata from CSV'), PLUGIN_ICON,
                                         triggered=self.update_metadata,
-                                        unique_name='&Export CSV')
+                                        unique_name='&Update Metadata from CSV')
         
         create_menu_action_unique(self, m, _('&Export CSV'), PLUGIN_ICON,
                                         triggered=self.export_metadata,
