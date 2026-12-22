@@ -1,5 +1,12 @@
 # Changelog - CSV Update Metadata
 
+## [1.0.3] - 2026/12/22
+
+### Fixed
+- Fix Export CSV not getting a keyboard shortcut (thanks @TicketWindowSeat)
+- Fix ISBN and Title sort not writable (thanks @TicketWindowSeat)
+- Fix "Series-type fields include index" option, NULL in a series column, and the index of a second series column (thanks @TicketWindowSeat)
+
 ## [1.0.2] - 2026/11/09
 
 ### Fixed
